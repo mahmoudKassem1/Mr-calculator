@@ -1,0 +1,112 @@
+body, html {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  overflow: hidden;
+}
+
+.app {
+  position: relative;
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+.galaxy-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse at center, #1a1a1a 0%, #000000 100%);
+  background-size: 400% 400%;
+  animation: galaxy 20s ease infinite;
+  z-index: 0;
+}
+
+@keyframes galaxy {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.calculator {
+  z-index: 2;
+  width: 90%;
+  max-width: 330px;
+  padding: 25px;
+  border-radius: 20px;
+  backdrop-filter: blur(20px);
+  background-color: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+  color: #fff;
+  text-align: center;
+}
+
+.header h1 {
+  color: #00ffcc;
+  font-size: clamp(1.2rem, 4vw, 1.6rem);
+  margin: 0;
+}
+
+.header p {
+  font-size: clamp(0.8rem, 3vw, 1rem);
+  color: #ccc;
+  margin-bottom: 20px;
+}
+
+.screen {
+  width: 100%;
+  padding: 12px;
+  font-size: clamp(1.2rem, 4vw, 1.5rem);
+  border: none;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  background-color: rgba(0, 0, 0, 0.3);
+  color: #00ffcc;
+  text-align: right;
+}
+
+.btns {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+button {
+  padding: clamp(10px, 4vw, 15px);
+  font-size: clamp(1rem, 3vw, 1.1rem);
+  border: none;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+button:hover {
+  background: rgba(0, 255, 204, 0.2);
+  transform: scale(1.05);
+}
+
+button.clear {
+  background: #ff4d4d;
+  color: #fff;
+}
+
+button.equals {
+  background: #00ffcc;
+  color: #000;
+  grid-column: span 2;
+}
+
+@media (max-height: 500px) {
+  .calculator {
+    padding: 15px;
+  }
+}
